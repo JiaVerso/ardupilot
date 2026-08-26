@@ -391,6 +391,7 @@ void AP_GPS_DroneCAN::handle_fix2_msg(const uavcan_equipment_gnss_Fix2& msg, uin
 
         handle_velocity(msg.ned_velocity[0], msg.ned_velocity[1], msg.ned_velocity[2]);
 
+        // Precision estimates 
         if (msg.covariance.len == 6) {
             if (!isnan(msg.covariance.data[0])) {
                 interim_state.horizontal_accuracy = sqrtf(msg.covariance.data[0]);
