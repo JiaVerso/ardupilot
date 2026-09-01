@@ -532,6 +532,7 @@ void CANIface::handleTxInterrupt(const uint64_t utc_usec)
 
 void CANIface::handleRxInterrupt(uint8_t fifo_index, uint64_t timestamp_us)
 {
+    // Check if there is a frame in the FIFO
     volatile uint32_t* const rfr_reg = (fifo_index == 0) ? &can_->RF0R : &can_->RF1R;
     if ((*rfr_reg & bxcan::RFR_FMP_MASK) == 0) {
         return;
@@ -548,8 +549,11 @@ void CANIface::handleRxInterrupt(uint8_t fifo_index, uint64_t timestamp_us)
      * Read the frame contents
      */
     AP_HAL::CANFrame &frame = isr_rx_frame;
+
+    // Read the address of the mailbox.
     const bxcan::RxMailboxType& rf = can_->RxMailbox[fifo_index];
 
+    // Identifier register RIR
     if ((rf.RIR & bxcan::RIR_IDE) == 0) {
         frame.id = AP_HAL::CANFrame::MaskStdID & (rf.RIR >> 21);
     } else {

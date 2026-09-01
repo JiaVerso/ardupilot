@@ -128,6 +128,7 @@ static inline void handleCANInterrupt(uint8_t phys_index, uint8_t line_index)
     if (iface_index < 0 || iface_index >= HAL_NUM_CAN_IFACES) {
         return;
     }
+    
     if (!driver_initialised(iface_index)) {
         //Just reset all the interrupts and return
         CANIface::Can[iface_index]->IR = FDCAN_IR_RF0N;

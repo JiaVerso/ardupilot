@@ -326,7 +326,7 @@ void CanardInterface::update_rx_protocol_stats(int16_t res)
     }
 }
 
-// DroneCAN message only receive Can extended frames.
+// DroneCAN message only receive CAN extended frames.
 void CanardInterface::processRx() {
     AP_HAL::CANFrame rxmsg;
     // loop through all interfaces and read any pending messages
