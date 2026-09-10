@@ -530,6 +530,7 @@ void CANIface::handleTxInterrupt(const uint64_t utc_usec)
     pollErrorFlagsFromISR();
 }
 
+// 兼容老芯片的 bxCan 分支
 void CANIface::handleRxInterrupt(uint8_t fifo_index, uint64_t timestamp_us)
 {
     // Check if there is a frame in the FIFO

@@ -878,7 +878,10 @@ bool CANIface::readRxFIFO(uint8_t fifo_index)
         if ((can_->RXF0S & FDCAN_RXF0S_F0FL) == 0) {
             return false; //No More messages in FIFO
         } else {
+            // 获取内存索引
             index = ((can_->RXF0S & FDCAN_RXF0S_F0GI) >> 8);
+
+            // frame_ptr[0] 内存物理地址
             frame_ptr = (uint32_t *)(MessageRam_.RxFIFO0SA + (index * FDCAN_FRAME_BUFFER_SIZE * 4));
         }
     } else if (fifo_index == 1) {
