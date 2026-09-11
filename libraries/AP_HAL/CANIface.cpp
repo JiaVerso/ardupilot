@@ -24,6 +24,7 @@ bool AP_HAL::CANFrame::priorityHigherThan(const CANFrame& rhs) const
     const uint32_t rhs_clean_id = rhs.id & MaskExtID;
 
     /*
+     * 物理总线仲裁
      * STD vs EXT - if 11 most significant bits are the same, EXT loses.
      */
     const bool ext     = id     & FlagEFF;

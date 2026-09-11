@@ -48,6 +48,7 @@ struct AP_HAL::CANFrame {
     uint8_t dlc;                ///< Data Length Code
     bool canfd;
 
+    // 带参构造函数
     CANFrame() :
         id(0),
         dlc(0),
